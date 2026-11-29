@@ -22,6 +22,13 @@ from app.repositories.job_repository import (
     get_active_jobs
 )
 
+from app.schemas.search import (
+    SearchMode,
+    SearchFilters,
+    SearchResponse
+)
+
+from app.services.search import search_jobs
 
 router = APIRouter(
     prefix="/jobs",
@@ -114,6 +121,58 @@ def job_stats(
         }
     }
 
+@router.get(
+    "/search",
+    response_model=SearchResponse
+)
+def search_job_listings(
+
+    q: str = Query(
+        ...,
+        min_length=2,
+        max_length=500
+    ),
+
+    mode: SearchMode = "hybrid",
+
+    limit: int = Query(
+        default=10,
+        ge=1,
+        le=50
+    ),
+
+    location: str | None = None,
+
+    job_type: str | None = None,
+
+    work_mode: str | None = None,
+
+    company: str | None = None,
+
+    db: Session = Depends(get_db)
+):
+
+    if len(q.strip()) < 2:
+
+        raise HTTPException(
+            status_code=422,
+            detail="Search query is too short"
+        )
+
+    filters = SearchFilters(
+        location=location,
+        job_type=job_type,
+        work_mode=work_mode,
+        company=company
+    )
+
+    return search_jobs(
+        db=db,
+        query=q,
+        mode=mode,
+        limit=limit,
+        filters=filters
+    )
 
 @router.get(
     "/{job_id}",

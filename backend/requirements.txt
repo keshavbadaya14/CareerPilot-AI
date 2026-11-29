@@ -12,3 +12,6 @@ celery[redis]
 httpx
 pytest
 beautifulsoup4
+torch
+sentence-transformers
+numpy

@@ -12,6 +12,10 @@ from app.providers.greenhouse import (
     RetryableSourceError
 )
 
+from app.services.indexing import (
+    embed_pending_jobs
+)
+
 
 @celery_app.task(
     name="careerpilot.ingest_board",
@@ -64,3 +68,25 @@ def ingest_all_jobs():
     return {
         "boards_queued": queued
     }
+
+@celery_app.task(
+    name="careerpilot.generate_embeddings",
+
+    queue="embeddings",
+
+    autoretry_for=(
+        OperationalError,
+    ),
+
+    retry_backoff=60,
+
+    retry_kwargs={
+        "max_retries": 3
+    }
+)
+def generate_embeddings_task():
+
+    return embed_pending_jobs(
+        batch_size=16,
+        max_batches=10
+    )

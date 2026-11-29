@@ -150,4 +150,11 @@ class Job(Base):
             "job_type"
         ),
 
+        Index(
+            "ix_jobs_search_fts",
+            text(
+                "to_tsvector('english', title || ' ' || description)"
+            ),
+            postgresql_using="gin"
+        ),
     )

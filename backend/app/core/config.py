@@ -28,6 +28,7 @@ class Settings(BaseSettings):
 
     INGESTION_INTERVAL_SECONDS: int = 21600
 
+    EMBEDDING_INTERVAL_SECONDS: int = 600
 
 @lru_cache
 def get_settings() -> Settings:

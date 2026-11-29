@@ -44,6 +44,22 @@ celery_app.conf.update(
             "options": {
                 "expires": 3600
             }
+        },
+
+        "periodic-embedding-generation": {
+
+            "task": (
+                "careerpilot.generate_embeddings"
+            ),
+
+            "schedule": (
+                settings.EMBEDDING_INTERVAL_SECONDS
+            ),
+
+            "options": {
+                "queue": "embeddings",
+                "expires": 540
+            }
         }
     }
 )
