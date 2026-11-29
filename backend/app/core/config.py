@@ -30,6 +30,8 @@ class Settings(BaseSettings):
 
     EMBEDDING_INTERVAL_SECONDS: int = 600
 
+    GEMINI_MODEL: str = "gemini-3.5-flash-lite"
+
 @lru_cache
 def get_settings() -> Settings:
     return Settings()

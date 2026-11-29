@@ -15,3 +15,7 @@ beautifulsoup4
 torch
 sentence-transformers
 numpy
+google-genai
+pypdf
+python-multipart
+pwdlib[argon2]

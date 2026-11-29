@@ -46,9 +46,15 @@ http://localhost:8000/docs
 - [x] PostgreSQL full-text search
 - [x] Reciprocal Rank Fusion
 - [x] Hybrid search API
-- [ ] Personalized recommendation engine
+- [x] Gemini LLM integration
+- [x] PDF resume parsing
+- [x] Pydantic structured LLM outputs
+- [x] Candidate profile management
+- [x] Skill extraction and skill gap analysis
+- [x] Personalized recommendation engine
 - [ ] LangGraph agent
-- [ ] Persistent memory
+- [ ] Persistent agent memory
+- [ ] Authentication
 - [ ] Evaluation
 - [ ] React frontend
 - [ ] Deployment
