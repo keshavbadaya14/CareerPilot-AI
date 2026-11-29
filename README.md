@@ -38,17 +38,15 @@ http://localhost:8000/docs
 
 - [x] Project infrastructure
 - [x] PostgreSQL and Redis setup
-- [x] SQLAlchemy models
-- [x] Alembic migrations
-- [x] FastAPI health endpoints
-- [x] External job API integration
-- [x] Automated job ingestion pipeline
-- [x] Job deduplication and upserts
+- [x] SQLAlchemy models and Alembic migrations
+- [x] Automated job ingestion
 - [x] Celery workers and periodic scheduling
-- [x] Job listing REST APIs
-- [ ] Embedding generation
-- [ ] Hybrid search
-- [ ] Recommendation engine
+- [x] Incremental embedding generation
+- [x] Semantic search using pgvector
+- [x] PostgreSQL full-text search
+- [x] Reciprocal Rank Fusion
+- [x] Hybrid search API
+- [ ] Personalized recommendation engine
 - [ ] LangGraph agent
 - [ ] Persistent memory
 - [ ] Evaluation

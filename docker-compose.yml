@@ -55,6 +55,7 @@ services:
       - worker
       - --loglevel=info
       - --concurrency=2
+      - --queues=celery
 
     restart: unless-stopped
 
@@ -105,6 +106,29 @@ services:
       redis:
         condition: service_healthy
 
+  embedding-worker:
+    extends:
+      service: worker
+
+    container_name: careerpilot-embedding-worker
+
+    command:
+      - celery
+      - -A
+      - app.workers.celery_app:celery_app
+      - worker
+      - --loglevel=info
+      - --pool=solo
+      - --queues=embeddings
+
+    environment:
+      HF_HOME: /cache/huggingface
+      OMP_NUM_THREADS: "2"
+
+    volumes:
+      - embedding_model_cache:/cache/huggingface
+
 volumes:
   postgres_data:
   redis_data:
+  embedding_model_cache:
