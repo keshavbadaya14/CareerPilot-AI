@@ -2,6 +2,7 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl
 
+from app.schemas.job_requirements import JobRequirements
 
 class NormalizedJob(BaseModel):
 
@@ -39,7 +40,7 @@ class JobResponse(BaseModel):
     title: str
     company: str
     description: str
-
+    requirements: JobRequirements | None = None
     location: str | None
     job_type: str | None
     work_mode: str | None

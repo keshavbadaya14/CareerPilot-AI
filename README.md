@@ -34,27 +34,27 @@ python -m uvicorn app.main:app --reload
 API documentation:
 http://localhost:8000/docs
 
-## Development Progress
+## Implemented Features
 
-- [x] Project infrastructure
-- [x] PostgreSQL and Redis setup
-- [x] SQLAlchemy models and Alembic migrations
-- [x] Automated job ingestion
-- [x] Celery workers and periodic scheduling
+- [x] FastAPI backend with PostgreSQL and Redis
+- [x] Automated job ingestion with Celery
+- [x] Content-hash-based deduplication
 - [x] Incremental embedding generation
 - [x] Semantic search using pgvector
 - [x] PostgreSQL full-text search
-- [x] Reciprocal Rank Fusion
-- [x] Hybrid search API
-- [x] Gemini LLM integration
-- [x] PDF resume parsing
-- [x] Pydantic structured LLM outputs
-- [x] Candidate profile management
-- [x] Skill extraction and skill gap analysis
+- [x] Hybrid retrieval using Reciprocal Rank Fusion
+- [x] Gemini-based resume parsing
 - [x] Personalized recommendation engine
-- [ ] LangGraph agent
+- [x] Structured job requirement extraction
+- [x] Required and optional skill classification
+- [x] Alternative skill requirement matching
+- [x] Incremental job requirement enrichment
+- [x] LangGraph agent with six tools
+- [x] Temporary conversational memory
+- [x] Tool execution tracing
+- [x] Interactive career assistant CLI
 - [ ] Persistent agent memory
-- [ ] Authentication
-- [ ] Evaluation
+- [ ] JWT authentication
+- [ ] Retrieval and LLM evaluation
 - [ ] React frontend
-- [ ] Deployment
+- [ ] Cloud deployment

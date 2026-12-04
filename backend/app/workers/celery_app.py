@@ -60,6 +60,19 @@ celery_app.conf.update(
                 "queue": "embeddings",
                 "expires": 540
             }
-        }
+        },
+
+        "periodic-job-enrichment": {
+
+            "task": "careerpilot.enrich_jobs",
+
+            "schedule": (
+                settings.JOB_ENRICHMENT_INTERVAL_SECONDS
+            ),
+
+            "options": {
+                "expires": 840
+            }
+        },
     }
 )

@@ -43,8 +43,17 @@ def build_filters(
 
     if filters.work_mode:
 
+        effective_work_mode = func.coalesce(
+
+            Job.work_mode,
+
+            Job.requirements["work_mode"].astext
+        )
+
         conditions.append(
-            func.lower(Job.work_mode)
+
+            func.lower(effective_work_mode)
+
             == filters.work_mode.strip().lower()
         )
 

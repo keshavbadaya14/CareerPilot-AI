@@ -20,6 +20,7 @@ from pgvector.sqlalchemy import Vector
 
 from app.db.base import Base
 
+from sqlalchemy.dialects.postgresql import JSONB
 
 class Job(Base):
 
@@ -125,6 +126,21 @@ class Job(Base):
         DateTime(timezone=True),
         server_default=func.now(),
         onupdate=func.now()
+    )
+
+    requirements: Mapped[dict | None] = mapped_column(
+        JSONB(none_as_null=True),
+        nullable=True
+    )
+
+    requirements_checked_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True
+    )
+
+    requirements_error: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True
     )
 
     __table_args__ = (

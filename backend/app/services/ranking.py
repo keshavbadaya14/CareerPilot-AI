@@ -10,6 +10,9 @@ from app.services.skills import (
     calculate_skill_match
 )
 
+from app.services.requirement_matching import (
+    match_job_requirements
+)
 
 RANKING_WEIGHTS = {
 
@@ -208,31 +211,74 @@ def score_job(
         job.skills
     )
 
-    detected_skills.update(
-        extract_job_skills(
-            job.title + " " + job.description
-        )
-    )
+    if job.requirements is not None:
 
-    skill_result = calculate_skill_match(
-        profile.skills,
-        detected_skills
-    )
+        skill_result = match_job_requirements(
+            profile.skills,
+            job.requirements
+        )
+
+        detected_skills.update(
+            skill_result["matched"]
+        )
+
+        detected_skills.update(
+            skill_result["missing"]
+        )
+
+        detected_skills.update(
+            skill_result["missing_optional_skills"]
+        )
+
+        detected_skills.update(
+            skill_result["other_missing_skills"]
+        )
+
+        detected_skills.update(
+            skill_result["other_alternatives"]
+        )
+
+    else:
+
+        detected_skills.update(
+            extract_job_skills(
+                job.title + " " + job.description
+            )
+        )
+
+        skill_result = calculate_skill_match(
+            profile.skills,
+            detected_skills
+        )
+
+        skill_result.update({
+            "missing_requirement_groups": [],
+            "missing_optional_skills": [],
+            "other_alternatives": [],
+            "other_missing_skills": [],
+            "skill_source": "dictionary_fallback"
+        })
 
     skill_score = skill_result["score"]
 
     if skill_score is None:
-
-        # Unknown skills are not a perfect match.
         skill_score = 0.5
 
-    estimated_experience = (
-        explicit_experience
-        if explicit_experience is not None
-        else estimate_experience(
-            job.description
-        )
-    )
+    estimated_experience = explicit_experience
+
+    if estimated_experience is None:
+
+        if job.requirements is not None:
+
+            estimated_experience = (
+                job.requirements.minimum_experience_years
+            )
+
+        else:
+
+            estimated_experience = estimate_experience(
+                job.description
+            )
 
     experience_score = experience_match(
 
@@ -242,6 +288,17 @@ def score_job(
 
         job.title
     )
+
+    if (
+        job.requirements is not None
+        and job.work_mode is None
+    ):
+
+        job = job.model_copy(
+            update={
+                "work_mode": job.requirements.work_mode
+            }
+        )
 
     preference_score = preference_match(
         job,
@@ -356,5 +413,23 @@ def score_job(
             estimated_experience
         ),
 
-        "reasons": reasons
+        "reasons": reasons,
+
+        "missing_requirement_groups": (
+            skill_result["missing_requirement_groups"]
+        ),
+
+        "missing_optional_skills": (
+            skill_result["missing_optional_skills"]
+        ),
+
+        "other_alternatives": (
+            skill_result["other_alternatives"]
+        ),
+
+        "other_missing_skills": (
+            skill_result["other_missing_skills"]
+        ),
+
+        "skill_source": skill_result["skill_source"],
     }

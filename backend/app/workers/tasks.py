@@ -16,6 +16,7 @@ from app.services.indexing import (
     embed_pending_jobs
 )
 
+from app.services.enrichment import enrich_pending_jobs
 
 @celery_app.task(
     name="careerpilot.ingest_board",
@@ -89,4 +90,19 @@ def generate_embeddings_task():
     return embed_pending_jobs(
         batch_size=16,
         max_batches=10
+    )
+
+@celery_app.task(
+    name="careerpilot.enrich_jobs"
+)
+def enrich_jobs_task():
+
+    if not settings.JOB_ENRICHMENT_ENABLED:
+
+        return {
+            "status": "disabled"
+        }
+
+    return enrich_pending_jobs(
+        limit=settings.JOB_ENRICHMENT_BATCH_SIZE
     )

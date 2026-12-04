@@ -18,6 +18,8 @@ from app.api.recommendations import (
     router as recommendations_router
 )
 
+from app.api.chat import router as chat_router
+
 app = FastAPI(
     title=settings.APP_NAME,
     description=(
@@ -68,6 +70,11 @@ app.include_router(
 
     recommendations_router,
 
+    prefix="/api/v1"
+)
+
+app.include_router(
+    chat_router,
     prefix="/api/v1"
 )
 

@@ -61,6 +61,21 @@ def upsert_jobs(
                 "embedding": case(
                     (content_changed, None),
                     else_=Job.embedding
+                ),
+
+                "requirements": case(
+                    (content_changed, None),
+                    else_=Job.requirements
+                ),
+
+                "requirements_checked_at": case(
+                    (content_changed, None),
+                    else_=Job.requirements_checked_at
+                ),
+
+                "requirements_error": case(
+                    (content_changed, None),
+                    else_=Job.requirements_error
                 )
             }
         )

@@ -108,6 +108,28 @@ with httpx.Client(
             hit["missing_skills"]
         )
 
+        print("Extraction:", hit["skill_source"])
+
+        print(
+            "Missing requirement groups:",
+            hit["missing_requirement_groups"]
+        )
+
+        print(
+            "Optional skill gaps:",
+            hit["missing_optional_skills"]
+        )
+
+        print(
+            "Other alternatives:",
+            hit["other_alternatives"]
+        )
+
+        print(
+            "Unclassified skill gaps:",
+            hit["other_missing_skills"]
+        )
+
     print(
 
         "\nRecommendation latency:",

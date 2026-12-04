@@ -32,6 +32,12 @@ class Settings(BaseSettings):
 
     GEMINI_MODEL: str = "gemini-3.5-flash-lite"
 
+    JOB_ENRICHMENT_ENABLED: bool = False
+
+    JOB_ENRICHMENT_INTERVAL_SECONDS: int = 900
+
+    JOB_ENRICHMENT_BATCH_SIZE: int = 3
+
 @lru_cache
 def get_settings() -> Settings:
     return Settings()

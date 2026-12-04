@@ -43,6 +43,24 @@ class RecommendationHit(BaseModel):
 
     reasons: list[str]
 
+    missing_requirement_groups: list[list[str]] = Field(
+        default_factory=list
+    )
+
+    missing_optional_skills: list[str] = Field(
+        default_factory=list
+    )
+
+    other_alternatives: list[str] = Field(
+        default_factory=list
+    )
+
+    other_missing_skills: list[str] = Field(
+        default_factory=list
+    )
+
+    skill_source: str = "dictionary_fallback"
+
 
 class RecommendationResponse(BaseModel):
 
